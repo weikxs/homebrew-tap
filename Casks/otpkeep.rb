@@ -1,9 +1,9 @@
 # This file is written by OTPKeep's release workflow (scripts/release/homebrew-cask.sh). DO NOT EDIT.
 cask "otpkeep" do
-  version "0.2.1"
-  sha256 "c934eb22f60f935827348b0d2b7a2fe78fcd3ba96b2fb9ff497bfdebda74d309"
+  version "0.3.0"
+  sha256 "a46bca9e355030239f287c8f4e4637b3e98e7b36fc6d38ab65b2023b84383a6a"
 
-  url "https://github.com/weikxs/otpkeep/releases/download/v#{version}/otpkeep_#{version}_darwin_universal.dmg"
+  url "https://github.com/weikxs/otpkeep/releases/download/v#{version}/otpkeep_#{version}_darwin_arm64.dmg"
   name "OTPKeep"
   desc "Private two-factor authenticator for the menu bar"
   homepage "https://github.com/weikxs/otpkeep"
@@ -13,6 +13,7 @@ cask "otpkeep" do
     strategy :github_latest
   end
 
+  depends_on arch: :arm64
   depends_on macos: ">= :big_sur"
 
   app "OTPKeep.app"
